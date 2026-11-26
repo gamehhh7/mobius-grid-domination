@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Two-domination on Möbius grid strips</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#e4e6e7;color:#18232a;font:11.3pt/1.38 Cambria,Georgia,serif}
+article{width:210mm;min-height:297mm;margin:6mm auto;background:white}
+section{position:relative;width:210mm;height:297mm;padding:19mm 23mm 19mm;break-after:page}section:last-child{break-after:auto}
+h1,h2,h3,p,figure{margin:0}h1{font-size:28pt;line-height:1.08;font-weight:normal;letter-spacing:-.4pt;margin:9mm 0 3mm}
+h2{font-size:17.5pt;line-height:1.18;font-weight:normal;margin:5mm 0 2.5mm}
+h3{font-size:12pt;margin:3.5mm 0 1mm}p{margin:1.8mm 0}
+.kicker,.running,footer,caption,figcaption{font-family:"Segoe UI",sans-serif}
+.kicker,.running,footer{color:#435861;font-size:8.5pt}.kicker,.running{border-bottom:.5pt solid #a4b2b6;padding-bottom:2mm}
+footer{position:absolute;bottom:10mm;left:23mm;right:23mm;border-top:.5pt solid #b6c2c4;padding-top:1.8mm;display:flex;justify-content:space-between}
+.math{font-family:"Cambria Math",Cambria,serif}.eq{text-align:center;margin:3mm 0;font-size:12pt}sub,sup{line-height:0;font-size:72%}
+.abstract{margin-bottom:5mm}.panel{display:flex;gap:7mm;align-items:center;margin:3mm 0}
+.tile{display:grid;grid-template-columns:repeat(4,8mm);grid-template-rows:repeat(4,8mm);border-left:1px solid #98a9ae;border-top:1px solid #98a9ae;flex-shrink:0}
+.tile span{display:grid;place-items:center;border-right:1px solid #98a9ae;border-bottom:1px solid #98a9ae;font:bold 10pt "Segoe UI",sans-serif}
+.r{background:#f4dfd8;color:#8e301f}.b{background:#dfecf1;color:#1e5673}
+figcaption{max-width:96mm;font-size:9pt;line-height:1.4;color:#344850}
+table{width:100%;border-collapse:collapse;margin:3mm 0 3mm;font-size:10.4pt}th,td{text-align:left;padding:1.35mm 2mm}thead{border-top:1pt solid #56666d;border-bottom:.6pt solid #7f8f94}tbody{border-bottom:1pt solid #56666d}th{font-weight:bold}tbody tr:nth-child(even){background:#f2f5f5}td.num{text-align:right}
+.ref{padding-left:7mm;text-indent:-7mm}a{color:#205062;text-decoration:none}
+code{font:9.5pt Consolas,monospace}
+@media print{body{background:white}article{margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><article>
+<section><div class="kicker">Research note · Working manuscript · 27 November 2026</div>
+<h1>Two-domination on Möbius grid strips</h1>
+<p class="abstract"><b>Abstract.</b> A reflected four-by-four grid has weak, ordinary, rainbow and singleton rainbow 2-domination numbers all equal to seven. This gives a counterexample to the proposed strict lower bound of eight and yields infinite families by covering. We give exact formulas for ordinary 2-domination at widths four through ten and for all four parameters at width four. At width eight the proposed bound is attained for every circumference divisible by three from six onward. The four-by-four result has a direct counting proof. The strip formulas use reproducible finite min-plus identities.</p>
+<h2>1. A counterexample on sixteen vertices</h2>
+<p>Let <i>M</i><sub><i>m,n</i></sub> have vertices (<i>r,j</i>) with 0 ≤ <i>r</i> &lt; <i>m</i> and 0 ≤ <i>j</i> &lt; <i>n</i>. Take the edges of the rectangular grid and join (<i>r,n</i> − 1) to (<i>m</i> − 1 − <i>r</i>, 0). We assume <i>n</i> ≥ 3. Write <i>C</i><sub><i>m,n</i></sub> for the ordinary cylinder obtained by joining equal rows.</p>
+<p>A 2-dominating set gives each unselected vertex two distinct selected neighbors. In weak 2-domination, vertex weights lie in {0,1,2} and each zero sees total neighbor weight at least two. In 2-rainbow domination, labels are subsets of {R,B} and each empty cell sees both colors. The singleton variant allows at most one color per cell. The cost counts all weights or all colors. Write <i>W, D, R, S</i> for the four minima in weak, ordinary, rainbow and singleton order. Then <i>W</i> ≤ <i>D</i> ≤ <i>S</i> and <i>W</i> ≤ <i>R</i> ≤ <i>S</i>.</p>
+<p>Žerovnik [1, §5] proposes strictness of the lower bound <i>L</i> = (<i>m</i> + 2)<i>n</i>/3 on reflected strips. His cylindrical bound is stated for <i>m</i> ≥ 4 and <i>n</i> ≥ 3.</p>
+<h3>Theorem 1. All four minima on <i>M</i><sub>4,4</sub> equal 7, while <i>L</i> = 8.</h3>
+<figure class="panel"><div class="tile"><span class="r">R</span><span class="">·</span><span class="b">B</span><span class="">·</span><span class="b">B</span><span class="">·</span><span class="">·</span><span class="r">R</span><span class="">·</span><span class="r">R</span><span class="">·</span><span class="">·</span><span class="b">B</span><span class="">·</span><span class="b">B</span><span class="">·</span></div>
+<figcaption>Each blank sees an R and a B. Across the seam, the rightmost cell of row 1 meets the leftmost cell of row 4, and row 2 meets row 3. Thus <i>S</i> ≤ 7.</figcaption></figure>
+<p><i>Proof of optimality.</i> Let <i>x</i> and <i>y</i> be the total weak weights on the eight outer-row and eight inner-row vertices, respectively. Every vertex <i>v</i> satisfies 2<i>f</i>(<i>v</i>) + ∑<sub><i>u</i>∼<i>v</i></sub> <i>f</i>(<i>u</i>) ≥ 2. Sum over the two classes in turn. An outer vertex has two outer neighbors and one inner neighbor. An inner vertex has three inner neighbors and one outer neighbor. Hence</p>
+<p class="eq math">4<i>x</i> + <i>y</i> ≥ 16, &emsp; <i>x</i> + 5<i>y</i> ≥ 16.</p>
+<p>If <i>x</i> + <i>y</i> ≤ 6, the first inequality gives <i>x</i> ≥ 10/3 and the second gives <i>x</i> ≤ 7/2. There is no integer in this interval. Thus <i>W</i> ≥ 7, which proves the four equalities. □</p>
+<footer><span>Two-domination on Möbius grid strips</span><span>1</span></footer></section>
+<section><div class="running">Two-domination on Möbius grid strips</div>
+<h2>2. Covers and the proposed lower bound</h2>
+<p><b>Proposition 2.</b> For every positive odd <i>q</i>, all four parameters on <i>M</i><sub>4,4<i>q</i></sub> are at most 7<i>q</i>, strictly below 8<i>q</i>. For every positive even <i>q</i>, the same upper bound holds on <i>C</i><sub>4,4<i>q</i></sub>.</p>
+<p><i>Proof.</i> Place <i>q</i> copies of the tile from Theorem 1 side by side. Reverse the row order in every second copy, leaving the column order and colors in place. Each join reproduces the reflected adjacency of the original tile. After the last copy, the closing join reverses the rows for odd <i>q</i> and preserves them for even <i>q</i>. Each empty cell therefore retains a neighbor of each color. The total weight is 7<i>q</i>. □</p>
+<p>For example, <i>q</i> = 3 gives weight 21 on <i>M</i><sub>4,12</sub> against <i>L</i> = 24. With <i>q</i> = 6 the tile has weight 42 on the ordinary cylinder <i>C</i><sub>4,24</sub>. The value claimed by [1, Theorem 1] is 48 there. The ordinary 2-domination values of small-width cylinders were already computed by Garzón et al. [2, Tables 4 and 6]. The reflected endpoint and the two-color witness are relevant here.</p>
+<p>The last displayed step in the proof of [1, Lemma 10] evaluates 2<i>n</i> − 4(2<i>n</i>/3 − Δ) as <i>n</i>/3 + 4Δ. Its value is −2<i>n</i>/3 + 4Δ. The tile above tests the resulting assertion directly under the definitions in [1].</p>
+<h3>Comparison with the untwisted cylinder</h3>
+<p>For any of <i>F</i> ∈ {<i>W,D,R,S</i>}, lifting an optimal labeling of <i>M</i><sub><i>m,n</i></sub> to its ordinary cylindrical double cover preserves every neighborhood and doubles its weight. In particular,</p>
+<p class="eq math"><i>F</i>(<i>M</i><sub><i>m,n</i></sub>) ≥ ⌈<i>F</i>(<i>C</i><sub><i>m,2n</i></sub>)/2⌉.</p>
+<p>There is also a simple bound in both directions at the same circumference. Before changing the seam, assign a positive label to every empty vertex in both seam columns. Preserve every existing label. For a rainbow rule assign a singleton color to each newly occupied vertex. The two full columns contain every vertex whose neighborhood will change. Feasibility survives and the added cost is at most 2<i>m</i>. For ordinary 2-domination, filling just one seam column suffices, since every vertex of the other column receives a selected neighbor across the new seam. Thus</p>
+<p class="eq math">|<i>F</i>(<i>M</i><sub><i>m,n</i></sub>) − <i>F</i>(<i>C</i><sub><i>m,n</i></sub>)| ≤ 2<i>m</i>, &emsp; |<i>D</i>(<i>M</i><sub><i>m,n</i></sub>) − <i>D</i>(<i>C</i><sub><i>m,n</i></sub>)| ≤ <i>m</i>.</p>
+<p>In particular, at each fixed width the two boundary conditions have the same limiting cost per column whenever either limit exists. Their finite values can differ in either direction. At width four, the ordinary 2-domination number is 7 on the reflected strip and 8 on the cylinder for <i>n</i> = 4. For <i>n</i> = 8 those values are 15 and 14, respectively [2 and Theorem 3 below].</p>
+<footer><span>Two-domination on Möbius grid strips</span><span>2</span></footer></section>
+<section><div class="running">Two-domination on Möbius grid strips</div>
+<h2>3. Exact formulas at fixed width</h2>
+<p><b>Theorem 3.</b> For every <i>n</i> ≥ 3, the indicated parameter of <i>M</i><sub><i>m,n</i></sub> equals</p>
+<p class="eq math">⌈<i>gn</i>/<i>p</i>⌉ + 𝟙{<i>n</i> mod <i>p</i> ∈ <i>A</i>} + ε(<i>n</i>).</p>
+<p>The indicator contributes one precisely for the residues in <i>A</i>. The last column gives all nonzero values of ε.</p>
+<table><thead><tr><th>Width</th><th>Parameter</th><th><i>p</i></th><th><i>g</i></th><th><i>A</i></th><th>Correction</th></tr></thead><tbody>
+<tr><td>4</td><td>Ordinary</td><td>8</td><td>14</td><td>{0, 1}</td><td>—</td></tr>
+<tr><td>5</td><td>Ordinary</td><td>7</td><td>15</td><td>{0}</td><td>—</td></tr>
+<tr><td>6</td><td>Ordinary</td><td>11</td><td>28</td><td>{0, 9}</td><td>—</td></tr>
+<tr><td>7</td><td>Ordinary</td><td>18</td><td>53</td><td>{0, 1, 2, 5}</td><td>ε(5) = −1</td></tr>
+<tr><td>8</td><td>Ordinary</td><td>3</td><td>10</td><td>∅</td><td>ε(3) = +1</td></tr>
+<tr><td>9</td><td>Ordinary</td><td>3</td><td>11</td><td>{0}</td><td>ε(4) = +1</td></tr>
+<tr><td>10</td><td>Ordinary</td><td>3</td><td>12</td><td>{0, 1, 2}</td><td>—</td></tr>
+<tr><td>4</td><td>Weak</td><td>12</td><td>20</td><td>{0, 1, 7, 10}</td><td>—</td></tr>
+<tr><td>4</td><td>Rainbow</td><td>12</td><td>20</td><td>{0, 1, 3, 7, 9, 10}</td><td>—</td></tr>
+<tr><td>4</td><td>Singleton rainbow</td><td>8</td><td>14</td><td>{0, 1}</td><td>—</td></tr>
+</tbody></table>
+<p>At width eight, <i>D</i> = ⌈10<i>n</i>/3⌉ for all <i>n</i> ≥ 4. The conjectured strictness therefore fails even where the cylindrical lower bound is attained. At widths nine and ten, <i>D</i> exceeds <i>L</i> by one when 3 divides <i>n</i>. At width four, allowing two colors on a vertex changes the limiting rainbow weight per column from 7/4 to 5/3.</p>
+<h3>Column states and the reflected endpoint</h3>
+<p><i>Proof of Theorem 3.</i> Work on the infinite strip. Record a column by its labels <i>b</i> and the residual demand <i>d</i> of each cell, after accounting for its left neighbor and its vertical neighbors in <i>b</i>. Occupied cells have zero demand. For the ordinary and weak rules, a zero cell has demand max(0, 2 − <i>s</i>), where <i>s</i> is the sum supplied so far. For either rainbow rule, its demand is the set of colors still missing. Discard a state when one right neighbor cannot supply the demand. Enumerate all states arising from a pair of columns.</p>
+<p>Allow an arc (<i>b,d</i>) → (<i>c,e</i>) when <i>c</i> supplies every component of <i>d</i> and <i>e</i> is the demand computed from <i>b,c</i>. Give the arc weight equal to the cost of <i>c</i>. Write ρ for reversal of the rows in both components of a state. This is a weight-preserving automorphism of the state graph.</p>
+<p>Let <i>H</i><sub><i>n</i></sub>(<i>s,t</i>) be the least cost of an <i>n</i>-arc walk from <i>s</i> to <i>t</i>, with value ∞ if there is no such walk. A strip labeling lifts to columns with state <i>s</i><sub><i>j+n</i></sub> = ρ<i>s</i><sub><i>j</i></sub>. Conversely a walk from <i>s</i> to ρ<i>s</i> extends by its reflection and then periodically. Every demand, including at both seam columns, is then checked by an arc. The <i>n</i> arc costs count each column once. Thus</p>
+<p class="eq math"><i>F</i>(<i>M</i><sub><i>m,n</i></sub>) = min<sub><i>s</i></sub> <i>H</i><sub><i>n</i></sub>(<i>s</i>, ρ<i>s</i>).</p>
+<footer><span>Two-domination on Möbius grid strips</span><span>3</span></footer></section>
+<section><div class="running">Two-domination on Möbius grid strips</div>
+<h2>4. Finite certificates for all lengths</h2>
+<p>Initialize <i>H</i><sub>0</sub>(<i>s,s</i>) = 0 and all other entries to ∞. For each step compute</p>
+<p class="eq math"><i>H</i><sub><i>j</i>+1</sub>(<i>s,t</i>) = min<sub><i>u</i>→<i>t</i></sub> (<i>H</i><sub><i>j</i></sub>(<i>s,u</i>) + cost(<i>t</i>)).</p>
+<p>If the entrywise identity <i>H</i><sub><i>k+p</i></sub> = <i>H</i><sub><i>k</i></sub> + <i>g</i> holds, this recurrence propagates it to every later power, taking ∞ + <i>g</i> = ∞. Consequently a full matrix comparison and the reflected minima for 3 ≤ <i>n</i> ≤ <i>k</i> + <i>p</i> suffice. Garzón et al. [2] established this matrix method and reported the ordinary-rule periods and gains for the cylindrical calculation. We recompute those identities and take the reflected minima. The three labeled rules have separate state graphs.</p>
+<table><thead><tr><th>Width</th><th>Parameter</th><th>States</th><th>Arcs</th><th><i>k</i></th><th><i>k</i> + <i>p</i></th></tr></thead><tbody>
+<tr><td>4</td><td>Ordinary</td><td>36</td><td>245</td><td>9</td><td>17</td></tr>
+<tr><td>5</td><td>Ordinary</td><td>90</td><td>1,028</td><td>31</td><td>38</td></tr>
+<tr><td>6</td><td>Ordinary</td><td>225</td><td>4,267</td><td>19</td><td>30</td></tr>
+<tr><td>7</td><td>Ordinary</td><td>558</td><td>17,636</td><td>23</td><td>41</td></tr>
+<tr><td>8</td><td>Ordinary</td><td>1,386</td><td>73,113</td><td>25</td><td>28</td></tr>
+<tr><td>9</td><td>Ordinary</td><td>3,447</td><td>303,097</td><td>22</td><td>25</td></tr>
+<tr><td>10</td><td>Ordinary</td><td>8,568</td><td>1,255,848</td><td>21</td><td>24</td></tr>
+<tr><td>4</td><td>Weak</td><td>287</td><td>12,312</td><td>19</td><td>31</td></tr>
+<tr><td>4</td><td>Rainbow</td><td>933</td><td>106,721</td><td>19</td><td>31</td></tr>
+<tr><td>4</td><td>Singleton rainbow</td><td>240</td><td>7,420</td><td>20</td><td>28</td></tr>
+</tbody></table>
+<p>The accompanying <code>verify.cpp</code> enumerates the states and arcs, computes the matrices with integer costs, and compares every entry in the two indicated powers. The driver <code>check.py</code> verifies every initial reflected minimum against Theorem 3. For these certificates the largest finite cost is bounded by 10 × 41 = 410, below the implementation’s infinity sentinel of 20,000. This completes the finite verification and the induction. □</p>
+<p>Run <code>python check.py</code> with Python 3.10 or later and a C++17 compiler named <code>g++</code>. The driver also builds the small graphs directly, checks the reflected tile and its covers, and exhausts all weak labelings of weight at most six on <i>M</i><sub>4,4</sub>.</p>
+<h3>References</h3>
+<p class="ref">[1] J. Žerovnik. On 2-domination and 2-rainbow domination of cylindrical graphs. <i>Computational and Applied Mathematics</i> <b>44</b>, article 239 (2025). <a href="https://doi.org/10.1007/s40314-025-03201-2">doi.org/10.1007/s40314-025-03201-2</a>.</p>
+<p class="ref">[2] E. M. Garzón, J. A. Martínez, J. J. Moreno and M. L. Puertas. HPC acceleration of large (min, +) matrix products to compute domination-type parameters in graphs. <i>The Journal of Supercomputing</i> <b>78</b>, 17826–17843 (2022). <a href="https://doi.org/10.1007/s11227-022-04574-5">doi.org/10.1007/s11227-022-04574-5</a>.</p>
+<footer><span>Two-domination on Möbius grid strips</span><span>4</span></footer></section>
+</article></body></html>
